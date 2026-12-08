@@ -114,7 +114,8 @@ if ( ! class_exists( 'Bookshop_Template' ) ) {
 				// Upsells.
 				remove_action( 'woocommerce_after_single_product_summary', 'storefront_upsell_display', 15 );
 
-				if ( version_compare( $storefront_version, '2.3.0', '>=' ) ) {
+        $ver = null !== $storefront_version ? $storefront_version : '4.6.2';
+				if ( version_compare( $ver, '2.3.0', '>=' ) ) {
 					remove_action( 'storefront_header', 'storefront_header_container_close', 41 );
 					remove_action( 'storefront_header', 'storefront_primary_navigation_wrapper', 42 );
 					remove_action( 'storefront_header', 'storefront_primary_navigation_wrapper_close', 68 );
